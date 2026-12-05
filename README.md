@@ -24,6 +24,19 @@ This repository hosts a set of independently installable mods for the game *Sche
 
 The mods are kept in a single repository so they can share the common library, build tooling, tests and documentation while remaining independent at runtime — no mod depends on another mod.
 
+## Start here
+
+| If you are... | Recommended reading |
+| --- | --- |
+| New to modding Schedule I | [Requirements and installation](#installation) |
+| Looking for a specific mod | [Mod catalog](#mods) and [release downloads](#download) |
+| Upgrading after a game update | [Compatibility](#compatibility) and the [verification matrix](docs/compatibility.md) |
+| Troubleshooting a crash or missing phone app | [Troubleshooting guide](docs/troubleshooting.md) |
+| Developing a mod | [Developer guide](DEVELOPERS.md) and [architecture](docs/architecture.md) |
+| Working with a coding agent | [Agent rules](AGENTS.md) and [skills](Skills/README.md) |
+
+For a first installation, back up your saves, check the requirements for the specific mod, install the correct IL2CPP dependencies, and try one mod at a time. A published ZIP, a successful source build, and an in-game compatibility check are different kinds of evidence.
+
 ## Compatibility
 
 Current dependency status, checked against the committed pin on 2026-11-16: S1API **3.2.2** is versioned in this repository. A bounded TownHallTest startup/load and phone open/close were observed on 2026-11-05. That is not an individual-app or broad gameplay acceptance, and it does not move older per-mod checks onto 3.2.2. Source pin, installed DLL, automated tests and in-game observation stay separate; the table keeps each date.
@@ -171,6 +184,10 @@ Screenshots for the phone apps (NotesApp, CalculatorApp, PotScanner, PocketShop,
 5. Start the game through Steam. Mods create their configuration files under `UserData\<ModName>\` on first launch.
 
 `<GameDir>` is normally `C:\Program Files (x86)\Steam\steamapps\common\Schedule I`.
+
+### Updating or removing a mod
+
+Before updating, back up game saves and the affected mod's configuration/data. Read the release notes for migration requirements. Keep the package's directory layout and avoid leaving multiple versions of the same mod DLL installed. When removing a mod, remove only files belonging exclusively to that mod; keep shared dependencies used by other installed mods. Save-affecting mods may need additional removal steps, so check their individual documentation first.
 
 ### Important
 
