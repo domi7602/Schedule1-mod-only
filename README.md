@@ -183,7 +183,7 @@ Screenshots for the phone apps (NotesApp, CalculatorApp, PotScanner, PocketShop,
 4. Copy the `UserData/<ModName>/` folder into `<GameDir>\UserData\`.
 5. Start the game through Steam. Mods create their configuration files under `UserData\<ModName>\` on first launch.
 
-`<GameDir>` is normally `C:\Program Files (x86)\Steam\steamapps\common\Schedule I`.
+`<GameDir>` is normally `C:\Program Files (x86)\Steam\steamapps\common\Schedule I` on Windows. On Linux (Steam/Proton) it is `~/.steam/steam/steamapps/common/Schedule I`, or the matching path of the Steam library that contains the game.
 
 ### Updating or removing a mod
 

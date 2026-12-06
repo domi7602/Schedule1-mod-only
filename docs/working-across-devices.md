@@ -29,7 +29,7 @@ device through the remote. A successful local verifier does not mean changes are
 ## New device checklist
 
 Prerequisites (current versions: [compatibility](compatibility.md) · setup details:
-[Requirements](../DEVELOPERS.md#requirements)): Windows 10/11, .NET SDK 8+ for C# 12,
+[Requirements](../DEVELOPERS.md#requirements)): Windows 10/11 or Linux, .NET SDK 8+ for C# 12,
 the .NET 6 runtime for the mod/test host, PowerShell 7, Schedule I with MelonLoader,
 and `SCHEDULE1_PATH` if the game is outside the default Steam location.
 

@@ -43,7 +43,7 @@ Working from more than one machine? See [`docs/working-across-devices.md`](docs/
 
 | Requirement | Version | Notes |
 |---|---|---|
-| Windows | 10/11 | The build references DLLs from the installed game; PowerShell scripts assume Windows paths. |
+| Platform | Windows 10/11 or Linux | The build references DLLs from the installed game. Windows is the supported release/packaging path; on Linux the deploy targets use the POSIX Python ports (`Tools/deploy_mod.py`). See [Linux (Arch/CachyOS)](#linux-archcachyos). |
 | .NET SDK | 8.0.x (8.0.426 globally installed on the maintainer machine) | Mods target `net6.0`, but `LangVersion` 12 needs the C# 12 compiler that ships with SDK 8 — a 6.0 SDK cannot build the solution. Root [`global.json`](global.json) selects the latest installed stable 8.0 feature band and patch, so a newer major SDK on a hosted runner cannot take precedence. CI installs the 8.0.x SDK plus the 6.0.x runtime. |
 | PowerShell | 7+ (`pwsh`) | All `Tools/*.ps1` scripts (`#Requires -Version 7` where applicable). Windows execution policy can block script execution (the effective policy depends on machine/user/host scope), so invoke them explicitly as `pwsh -NoProfile -ExecutionPolicy Bypass -File Tools/<script>.ps1` from any shell. |
 | Schedule I | v0.4.7f12 (current runtime; older verifications on v0.4.6f13 / v0.4.7f6 / v0.4.7f9 / v0.4.7f11) | Provides `MelonLoader\Il2CppAssemblies\*.dll` and `MelonLoader\net6\*.dll` referenced by `Directory.Build.props`. |
@@ -58,6 +58,23 @@ On the current maintainer machine, SDK 8.0.426 and runtimes 6.0.36 / 8.0.32 live
 `%USERPROFILE%\.dotnet`: that directory contains tools, not a runtime, and the override makes
 testhost fail to find `hostfxr.dll`. Only use a user-local SDK fallback on a machine where
 `dotnet --list-sdks` is empty and a complete SDK/runtime is actually installed there.
+
+### Linux (Arch/CachyOS)
+
+The build and deploy targets also run on Linux: when the host is not Windows, `Source/Mods/Directory.Build.targets` uses the POSIX Python ports (`Tools/deploy_mod.py`, `Tools/deploy_thirdparty.py`) instead of the PowerShell scripts. On Arch-based systems (e.g. CachyOS with KDE Plasma 6 on Wayland):
+
+- **.NET SDK 8:** `dotnet-sdk-8.0` from `extra`. Root [`global.json`](global.json) pins `8.0.100` with `rollForward: latestFeature`, so the current 10.x `dotnet-sdk` is not accepted.
+- **PowerShell 7:** `powershell-bin` from the AUR (not in the official repositories); only the `Tools/*.ps1` helpers need it.
+- **Python 3:** `python` from `extra` (used by the POSIX deploy ports).
+- **Steam/Proton:** `steam` from `multilib`.
+- **Tests:** the `net6.0` testhost needs the .NET 6 runtime (`dotnet-runtime-6.0` from the AUR) or `DOTNET_ROLL_FORWARD=Major` (see [Test](#test)).
+
+Set the game path before building, because `Directory.Build.props` otherwise falls back to the Windows Steam default:
+
+```bash
+export SCHEDULE1_PATH="$HOME/.steam/steam/steamapps/common/Schedule I"
+dotnet build Source/Mods/S1Mods.sln -c Release
+```
 
 ## Build
 
